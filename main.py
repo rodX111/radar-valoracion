@@ -26,7 +26,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-DB_URL = "postgresql://postgres.mayauvnugqgxgffxvdgi:Guate%402021xyz@aws-1-us-east-1.pooler.supabase.com:6543/postgres"
+DB_URL = "postgresql+psycopg2://postgres.mayauvnugqgxgffxvdgi:Guate%402021xyz@aws-1-us-east-1.pooler.supabase.com:6543/postgres"
 motor = create_engine(DB_URL)
 
 SECRET_KEY = "mi_clave_super_secreta_radar" # El sello para que nadie falsifique tus tokens
