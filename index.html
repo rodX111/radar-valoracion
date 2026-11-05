@@ -26,7 +26,7 @@
         .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
         .ad-space { background-color: #e9ecef; border: 2px dashed #adb5bd; padding: 20px; text-align: center; color: #6c757d; font-weight: bold; border-radius: 8px; margin-bottom: 30px; }
 
-		/* Estilos de la Tabla */
+        /* Estilos de la Tabla */
         .table-container { 
             background: var(--card); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
             max-height: 500px; overflow-y: auto; margin-bottom: 40px; border: 1px solid #dee2e6;
@@ -57,9 +57,86 @@
         .metric-value { font-size: 24px; font-weight: bold; color: #004085; }
         .btn-seguir { background-color: #28a745; color: white; border: none; padding: 15px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 20px; font-size: 16px; }
 
+        /* Tarjeta de Código Promocional (Alumnos) */
+        .promo-box {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            max-width: 550px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+        .promo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .promo-badge {
+            font-weight: 700;
+            font-size: 15px;
+            color: #212529;
+        }
+        .promo-status {
+            font-size: 13px;
+            background: #e9ecef;
+            color: #495057;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        .promo-status.activo {
+            background: #d4edda;
+            color: #155724;
+        }
+        .promo-input-group {
+            display: flex;
+            gap: 10px;
+        }
+        .promo-input-group input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 14px;
+            text-transform: uppercase;
+            outline: none;
+        }
+        .promo-input-group input:focus {
+            border-color: var(--primary);
+        }
+        .promo-input-group button {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .promo-input-group button:hover {
+            background: #0056b3;
+        }
+        .promo-input-group button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        .promo-feedback {
+            margin: 10px 0 0 0;
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
+        }
+
         @media (max-width: 768px) {
             .health-grid { grid-template-columns: 1fr; }
             .veredicto { flex-direction: column; gap: 15px; }
+            .promo-input-group { flex-direction: column; }
         }
     </style>
 </head>
@@ -146,41 +223,43 @@
                     <details>
                         <summary>🛡️ Salud Financiera</summary>
                         <div class="health-grid">
-							<div class="ratio-container">
-							    <h4>Prueba Ácida (PA)</h4>
-							    <div id="formula-pa-teorica" class="formula-teorica"></div>
-							    <div id="formula-pa-real" class="formula-real"></div>
-							</div>
-							
-							<hr> <div class="ratio-container">
-							    <h4>Razón Circulante (RC)</h4>
-							    <div id="formula-rc-teorica" class="formula-teorica"></div>
-							    <div id="formula-rc-real" class="formula-real"></div>
-							</div>
-							
-							<hr>
-							
-							<div class="ratio-container">
-							    <h4>Endeudamiento (END)</h4>
-							    <div id="formula-end-teorica" class="formula-teorica"></div>
-							    <div id="formula-end-real" class="formula-real"></div>
-							</div>
-							
-							<hr>
-							
-							<div class="ratio-container">
-							    <h4>Cobertura de Intereses (CI)</h4>
-							    <div id="formula-ci-teorica" class="formula-teorica"></div>
-							    <div id="formula-ci-real" class="formula-real"></div>
-							</div>
-							
-							<hr>
-							
-							<div class="ratio-container">
-							    <h4>Margen Neto (MN)</h4>
-							    <div id="formula-mn-teorica" class="formula-teorica"></div>
-							    <div id="formula-mn-real" class="formula-real"></div>
-							</div>
+                            <div class="ratio-container">
+                                <h4>Prueba Ácida (PA)</h4>
+                                <div id="formula-pa-teorica" class="formula-teorica"></div>
+                                <div id="formula-pa-real" class="formula-real"></div>
+                            </div>
+                            
+                            <hr>
+                            
+                            <div class="ratio-container">
+                                <h4>Razón Circulante (RC)</h4>
+                                <div id="formula-rc-teorica" class="formula-teorica"></div>
+                                <div id="formula-rc-real" class="formula-real"></div>
+                            </div>
+                            
+                            <hr>
+                            
+                            <div class="ratio-container">
+                                <h4>Endeudamiento (END)</h4>
+                                <div id="formula-end-teorica" class="formula-teorica"></div>
+                                <div id="formula-end-real" class="formula-real"></div>
+                            </div>
+                            
+                            <hr>
+                            
+                            <div class="ratio-container">
+                                <h4>Cobertura de Intereses (CI)</h4>
+                                <div id="formula-ci-teorica" class="formula-teorica"></div>
+                                <div id="formula-ci-real" class="formula-real"></div>
+                            </div>
+                            
+                            <hr>
+                            
+                            <div class="ratio-container">
+                                <h4>Margen Neto (MN)</h4>
+                                <div id="formula-mn-teorica" class="formula-teorica"></div>
+                                <div id="formula-mn-real" class="formula-real"></div>
+                            </div>
                         </div>
                     </details>
                     <div class="veredicto">
@@ -195,11 +274,31 @@
 
         <div id="seccion-portafolio" style="display: none;">
             <h2>📊 Mi Portafolio de Seguimiento</h2>
-            <p>Acciones en seguimiento (Máximo 5 en versión gratuita).</p>
+            <p id="subtitulo-portafolio">Acciones en seguimiento (Máximo 5 en versión gratuita).</p>
             
             <div id="mensaje-login-portafolio" style="display:none; background: #fff3cd; padding: 20px; border-radius: 8px; border: 1px solid #ffeeba; text-align: center;">
                 <p>🔒 Debes iniciar sesión para ver tu portafolio.</p>
                 <button class="btn-login" onclick="abrirModal()">Ingresar ahora</button>
+            </div>
+
+            <!-- NUEVO: Tarjeta de Activación de Código Promocional -->
+            <div class="promo-box" id="contenedor-promo" style="display: none;">
+                <div class="promo-header">
+                    <span class="promo-badge">🎓 Acceso Curso Value Investing</span>
+                    <span id="estado-pro-label" class="promo-status">Plan Gratuito (Máx. 5 acciones)</span>
+                </div>
+                <div class="promo-input-group">
+                    <input 
+                        type="text" 
+                        id="input-codigo-promo" 
+                        placeholder="Ingresa tu código (ej. VALUE2026)" 
+                        maxlength="30"
+                    />
+                    <button id="btn-canjear-promo" onclick="canjearCodigoPromo()">
+                        Activar Acceso
+                    </button>
+                </div>
+                <p id="mensaje-promo" class="promo-feedback"></p>
             </div>
 
             <div class="table-container" id="tabla-portafolio-container">
@@ -223,50 +322,48 @@
     </div>
 
     <div id="modal-login" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000; justify-content:center; align-items:center;">
-		<div style="background:white; padding:40px; border-radius:15px; width:100%; max-width:400px; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
-			<span onclick="cerrarModal()" style="position:absolute; top:15px; right:20px; cursor:pointer; font-size:24px; color:#999;">&times;</span>
-			<div style="display:flex; margin-bottom:20px; border-bottom:1px solid #ddd;">
-				<div id="tab-login" onclick="cambiarTab('login')" style="flex:1; text-align:center; padding:10px; cursor:pointer; font-weight:bold; border-bottom:3px solid #007bff;">Entrar</div>
-				<div id="tab-registro" onclick="cambiarTab('registro')" style="flex:1; text-align:center; padding:10px; cursor:pointer; color:#666;">Registrarse</div>
-			</div>
-			<h2 id="modal-titulo" style="text-align:center;">Bienvenido</h2>
-			<input type="text" id="login-user" placeholder="Usuario" style="width:100%; padding:12px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
-			<input type="password" id="login-pass" placeholder="Contraseña" style="width:100%; padding:12px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
-			<button id="btn-modal-accion" onclick="ejecutarAccion()" style="width:100%; background:#007bff; color:white; border:none; padding:15px; border-radius:5px; font-weight:bold; cursor:pointer;">Ingresar</button>
-			<p id="login-error" style="color:red; font-size:13px; text-align:center; margin-top:15px;"></p>
-		</div>
-	</div>
+        <div style="background:white; padding:40px; border-radius:15px; width:100%; max-width:400px; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+            <span onclick="cerrarModal()" style="position:absolute; top:15px; right:20px; cursor:pointer; font-size:24px; color:#999;">&times;</span>
+            <div style="display:flex; margin-bottom:20px; border-bottom:1px solid #ddd;">
+                <div id="tab-login" onclick="cambiarTab('login')" style="flex:1; text-align:center; padding:10px; cursor:pointer; font-weight:bold; border-bottom:3px solid #007bff;">Entrar</div>
+                <div id="tab-registro" onclick="cambiarTab('registro')" style="flex:1; text-align:center; padding:10px; cursor:pointer; color:#666;">Registrarse</div>
+            </div>
+            <h2 id="modal-titulo" style="text-align:center;">Bienvenido</h2>
+            <input type="text" id="login-user" placeholder="Usuario" style="width:100%; padding:12px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
+            <input type="password" id="login-pass" placeholder="Contraseña" style="width:100%; padding:12px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
+            <button id="btn-modal-accion" onclick="ejecutarAccion()" style="width:100%; background:#007bff; color:white; border:none; padding:15px; border-radius:5px; font-weight:bold; cursor:pointer;">Ingresar</button>
+            <p id="login-error" style="color:red; font-size:13px; text-align:center; margin-top:15px;"></p>
+        </div>
+    </div>
 
     <script>
-        // ... (Tu código JavaScript actual se mantiene igual)
-        // Solo asegúrate de que modoActual y datosGlobales estén declarados una sola vez.
         let datosGlobales = [];
         let ordenActual = { columna: null, ascendente: true };
-		let datosFiltradosActuales = [];
-		let modoActual = 'login';
+        let datosFiltradosActuales = [];
+        let modoActual = 'login';
 
         async function cargarDatosPublicos() {
-			try {
-				const respuesta = await fetch("https://radar-valoracion.onrender.com/api/acciones");
-				const datos = await respuesta.json();
-				if (datos.estado === "éxito") {
-					datosGlobales = datos.acciones;
-					llenarSelectorEmpresas();
-					datosFiltradosActuales = [...datosGlobales]; 
-					renderizarTabla(datosFiltradosActuales);
-					if (datosGlobales.length > 0) {
-						document.getElementById('empresa-select').value = datosGlobales[0]['Ticker'];
-						renderizarAuditoria();
-					}
-				}
-			} catch (error) { console.error("Error:", error); }
-		}
-		
-		function aplicarFiltros() {
-			const checkImpecable = document.getElementById('filtro-impecable').checked;
-			datosFiltradosActuales = checkImpecable ? datosGlobales.filter(acc => acc['Salud Financiera'] === '🟢 Impecable') : [...datosGlobales];
-			renderizarTabla(datosFiltradosActuales);
-		}		
+            try {
+                const respuesta = await fetch("https://radar-valoracion.onrender.com/api/acciones");
+                const datos = await respuesta.json();
+                if (datos.estado === "éxito") {
+                    datosGlobales = datos.acciones;
+                    llenarSelectorEmpresas();
+                    datosFiltradosActuales = [...datosGlobales]; 
+                    renderizarTabla(datosFiltradosActuales);
+                    if (datosGlobales.length > 0) {
+                        document.getElementById('empresa-select').value = datosGlobales[0]['Ticker'];
+                        renderizarAuditoria();
+                    }
+                }
+            } catch (error) { console.error("Error:", error); }
+        }
+        
+        function aplicarFiltros() {
+            const checkImpecable = document.getElementById('filtro-impecable').checked;
+            datosFiltradosActuales = checkImpecable ? datosGlobales.filter(acc => acc['Salud Financiera'] === '🟢 Impecable') : [...datosGlobales];
+            renderizarTabla(datosFiltradosActuales);
+        }        
 
         function llenarSelectorEmpresas() {
             const select = document.getElementById('empresa-select');
@@ -296,372 +393,426 @@
             });
         }
 
-		function ordenarTabla(columna, tipo) {
-			if (ordenActual.columna === columna) ordenActual.ascendente = !ordenActual.ascendente;
-			else { ordenActual.columna = columna; ordenActual.ascendente = true; }
-			const direccion = ordenActual.ascendente ? 1 : -1;
-			datosFiltradosActuales.sort((a, b) => {
-				let valA = a[columna] || (tipo === 'numero' ? 0 : '');
-				let valB = b[columna] || (tipo === 'numero' ? 0 : '');
-				return tipo === 'numero' ? (parseFloat(valA) - parseFloat(valB)) * direccion : String(valA).localeCompare(String(valB)) * direccion;
-			});
-			renderizarTabla(datosFiltradosActuales);
-		}
+        function ordenarTabla(columna, tipo) {
+            if (ordenActual.columna === columna) ordenActual.ascendente = !ordenActual.ascendente;
+            else { ordenActual.columna = columna; ordenActual.ascendente = true; }
+            const direccion = ordenActual.ascendente ? 1 : -1;
+            datosFiltradosActuales.sort((a, b) => {
+                let valA = a[columna] || (tipo === 'numero' ? 0 : '');
+                let valB = b[columna] || (tipo === 'numero' ? 0 : '');
+                return tipo === 'numero' ? (parseFloat(valA) - parseFloat(valB)) * direccion : String(valA).localeCompare(String(valB)) * direccion;
+            });
+            renderizarTabla(datosFiltradosActuales);
+        }
 
-		function renderizarAuditoria() {
-			const select = document.getElementById('empresa-select');
-			const panel = document.getElementById('panel-auditoria');
-			
-			if (select.value === "") {
-				panel.style.display = "none";
-				return;
-			}
+        function renderizarAuditoria() {
+            const select = document.getElementById('empresa-select');
+            const panel = document.getElementById('panel-auditoria');
+            
+            if (select.value === "") {
+                panel.style.display = "none";
+                return;
+            }
 
-			const tickerSeleccionado = select.value;
-			const empresa = datosGlobales.find(acc => acc['Ticker'] === tickerSeleccionado);
-			
-			panel.style.display = "block";
-			document.getElementById('auditoria-titulo').innerText = "Auditoría de: " + empresa['Empresa'];
+            const tickerSeleccionado = select.value;
+            const empresa = datosGlobales.find(acc => acc['Ticker'] === tickerSeleccionado);
+            
+            panel.style.display = "block";
+            document.getElementById('auditoria-titulo').innerText = "Auditoría de: " + empresa['Empresa'];
 
-			// --- 1. EXTRACCIÓN Y CÁLCULOS ---
-			const fmt = (num) => num.toLocaleString('en-US', {maximumFractionDigits:0});
+            // --- 1. EXTRACCIÓN Y CÁLCULOS ---
+            const fmt = (num) => num.toLocaleString('en-US', {maximumFractionDigits:0});
 
-			let wacc = parseFloat(empresa['WACC']) || 0;
-			let ke = parseFloat(empresa['Ke']) || 0;
-			let kd = parseFloat(empresa['Kd Neto']) || 0;
-			let peso_e = parseFloat(empresa['Peso Equity']) || 0;
-			let peso_d = parseFloat(empresa['Peso Deuda']) || 0;
-			let fcf = parseFloat(empresa['FCF']) || 0;
-			let g = parseFloat(empresa['Crecimiento (g)']) || 0;
-			let total_cash = parseFloat(empresa['Total Cash']) || 0;
-			let deuda_total = parseFloat(empresa['Deuda Total']) || 0;
-			let valor_justo_bd = parseFloat(empresa['Valor Justo']) || 0;
-			
-			// Cálculos de Salud Financiera
-			let act_circ = parseFloat(empresa['Activo Circulante']) || 0;
-			let inv = parseFloat(empresa['Inventario']) || 0;
-			let pas_circ = parseFloat(empresa['Pasivo Circulante']) || 1; 
-			let pas_tot = parseFloat(empresa['Pasivo Total']) || 0;
-			let act_tot = parseFloat(empresa['Activo Total']) || 1;
-			let ebit = parseFloat(empresa['EBIT']) || 0;
-			let gastos_int = parseFloat(empresa['Gastos por Intereses']) || 1;
-			let util_neta = parseFloat(empresa['Utilidad Neta']) || 0;
-			let ventas = parseFloat(empresa['Ventas Totales']) || 1;
+            let wacc = parseFloat(empresa['WACC']) || 0;
+            let ke = parseFloat(empresa['Ke']) || 0;
+            let kd = parseFloat(empresa['Kd Neto']) || 0;
+            let peso_e = parseFloat(empresa['Peso Equity']) || 0;
+            let peso_d = parseFloat(empresa['Peso Deuda']) || 0;
+            let fcf = parseFloat(empresa['FCF']) || 0;
+            let g = parseFloat(empresa['Crecimiento (g)']) || 0;
+            let total_cash = parseFloat(empresa['Total Cash']) || 0;
+            let deuda_total = parseFloat(empresa['Deuda Total']) || 0;
+            let valor_justo_bd = parseFloat(empresa['Valor Justo']) || 0;
+            
+            // Cálculos de Salud Financiera
+            let act_circ = parseFloat(empresa['Activo Circulante']) || 0;
+            let inv = parseFloat(empresa['Inventario']) || 0;
+            let pas_circ = parseFloat(empresa['Pasivo Circulante']) || 1; 
+            let pas_tot = parseFloat(empresa['Pasivo Total']) || 0;
+            let act_tot = parseFloat(empresa['Activo Total']) || 1;
+            let ebit = parseFloat(empresa['EBIT']) || 0;
+            let gastos_int = parseFloat(empresa['Gastos por Intereses']) || 1;
+            let util_neta = parseFloat(empresa['Utilidad Neta']) || 0;
+            let ventas = parseFloat(empresa['Ventas Totales']) || 1;
 
-			// Cálculos intermedios
-			let ev = (wacc - g) > 0 ? (fcf * (1 + g)) / (wacc - g) : 0;
-			let equity_value = ev + total_cash - deuda_total;
-			let acciones = valor_justo_bd > 0 ? equity_value / valor_justo_bd : 0;
+            // Cálculos intermedios
+            let ev = (wacc - g) > 0 ? (fcf * (1 + g)) / (wacc - g) : 0;
+            let equity_value = ev + total_cash - deuda_total;
+            let acciones = valor_justo_bd > 0 ? equity_value / valor_justo_bd : 0;
 
-			let calc_pa = (act_circ - inv) / pas_circ;
-			let calc_rc = act_circ / pas_circ;
-			let calc_end = pas_tot / act_tot;
-			let calc_ci = ebit / gastos_int;
-			let calc_mn = util_neta / ventas;
+            let calc_pa = (act_circ - inv) / pas_circ;
+            let calc_rc = act_circ / pas_circ;
+            let calc_end = pas_tot / act_tot;
+            let calc_ci = ebit / gastos_int;
+            let calc_mn = util_neta / ventas;
 
-			// --- 2. RENDERIZADO KaTeX (PASOS 1-4) ---
-			
-			// Paso 1: WACC
-			const f_wacc_t = String.raw`WACC = (W_e \times K_e) + (W_d \times K_d \text{ Neto})`;
-			const f_wacc_r = String.raw`WACC = (${(peso_e*100).toFixed(1)}\%) \times (${(ke*100).toFixed(1)}\%) + (${(peso_d*100).toFixed(1)}\%) \times (${(kd*100).toFixed(1)}\%) = ${(wacc*100).toFixed(1)}\%`;
-			
-			// Paso 2: Enterprise Value
-			const f_ev_t = String.raw`EV = \frac{FCF \times (1 + g)}{WACC - g}`;
-			const f_ev_r = String.raw`EV = \frac{\$ ${fmt(fcf)} \times (1 + ${(g * 100).toFixed(1)}\%)}{${(wacc * 100).toFixed(1)}\% - ${(g * 100).toFixed(1)}\%} = \$ ${fmt(ev)}`;
+            // --- 2. RENDERIZADO KaTeX (PASOS 1-4) ---
+            
+            // Paso 1: WACC
+            const f_wacc_t = String.raw`WACC = (W_e \times K_e) + (W_d \times K_d \text{ Neto})`;
+            const f_wacc_r = String.raw`WACC = (${(peso_e*100).toFixed(1)}\%) \times (${(ke*100).toFixed(1)}\%) + (${(peso_d*100).toFixed(1)}\%) \times (${(kd*100).toFixed(1)}\%) = ${(wacc*100).toFixed(1)}\%`;
+            
+            // Paso 2: Enterprise Value
+            const f_ev_t = String.raw`EV = \frac{FCF \times (1 + g)}{WACC - g}`;
+            const f_ev_r = String.raw`EV = \frac{\$ ${fmt(fcf)} \times (1 + ${(g * 100).toFixed(1)}\%)}{${(wacc * 100).toFixed(1)}\% - ${(g * 100).toFixed(1)}\%} = \$ ${fmt(ev)}`;
 
-			// Paso 3: Equity Value
-			const f_eq_t = String.raw`Equity\ Value = EV + Total\ Cash - Deuda\ Total`;
-			const f_eq_r = String.raw`Equity = \$ ${fmt(ev)} + \$ ${fmt(total_cash)} - \$ ${fmt(deuda_total)} = \$ ${fmt(equity_value)}`;
+            // Paso 3: Equity Value
+            const f_eq_t = String.raw`Equity\ Value = EV + Total\ Cash - Deuda\ Total`;
+            const f_eq_r = String.raw`Equity = \$ ${fmt(ev)} + \$ ${fmt(total_cash)} - \$ ${fmt(deuda_total)} = \$ ${fmt(equity_value)}`;
 
-			// Paso 4: Valor Justo
-			const f_vj_t = String.raw`Valor\ Justo = \frac{Equity\ Value}{Acciones \text{ en Circulación}}`;
-			const f_vj_r = String.raw`Valor\ Justo = \frac{\$ ${fmt(equity_value)}}{${fmt(acciones)} \text{ acciones}} = \$ ${valor_justo_bd.toFixed(2)}`;
+            // Paso 4: Valor Justo
+            const f_vj_t = String.raw`Valor\ Justo = \frac{Equity\ Value}{Acciones \text{ en Circulación}}`;
+            const f_vj_r = String.raw`Valor\ Justo = \frac{\$ ${fmt(equity_value)}}{${fmt(acciones)} \text{ acciones}} = \$ ${valor_justo_bd.toFixed(2)}`;
 
-			// Renderizado de valoración
-			katex.render(f_wacc_t, document.getElementById('formula-wacc-teorica'), {displayMode: true});
-			katex.render(f_wacc_r, document.getElementById('formula-wacc-real'), {displayMode: true});
-			katex.render(f_ev_t, document.getElementById('formula-ev-teorica'), {displayMode: true});
-			katex.render(f_ev_r, document.getElementById('formula-ev-real'), {displayMode: true});
-			katex.render(f_eq_t, document.getElementById('formula-eq-teorica'), {displayMode: true});
-			katex.render(f_eq_r, document.getElementById('formula-eq-real'), {displayMode: true});
-			katex.render(f_vj_t, document.getElementById('formula-vj-teorica'), {displayMode: true});
-			katex.render(f_vj_r, document.getElementById('formula-vj-real'), {displayMode: true});
+            // Renderizado de valoración
+            katex.render(f_wacc_t, document.getElementById('formula-wacc-teorica'), {displayMode: true});
+            katex.render(f_wacc_r, document.getElementById('formula-wacc-real'), {displayMode: true});
+            katex.render(f_ev_t, document.getElementById('formula-ev-teorica'), {displayMode: true});
+            katex.render(f_ev_r, document.getElementById('formula-ev-real'), {displayMode: true});
+            katex.render(f_eq_t, document.getElementById('formula-eq-teorica'), {displayMode: true});
+            katex.render(f_eq_r, document.getElementById('formula-eq-real'), {displayMode: true});
+            katex.render(f_vj_t, document.getElementById('formula-vj-teorica'), {displayMode: true});
+            katex.render(f_vj_r, document.getElementById('formula-vj-real'), {displayMode: true});
 
-			// --- 3. RENDERIZADO KaTeX (SALUD FINANCIERA) ---
+            // --- 3. RENDERIZADO KaTeX (SALUD FINANCIERA) ---
 
-						// --- Fórmulas Teóricas (Variables) ---
-			const f_pa_t = String.raw`PA = \frac{\text{Activo Circulante} - \text{Inventarios}}{\text{Pasivo Circulante}}`;
-			const f_rc_t = String.raw`RC = \frac{\text{Activo Circulante}}{\text{Pasivo Circulante}}`;
-			const f_end_t = String.raw`END = \frac{\text{Pasivo Total}}{\text{Activo Total}}`;
-			const f_ci_t = String.raw`CI = \frac{\text{EBIT}}{\text{Gastos de Interés}}`;
-			const f_mn_t = String.raw`MN = \frac{\text{Utilidad Neta}}{\text{Ventas}}`;
-			
-			// --- Renderizar Teóricas ---
-			katex.render(f_pa_t, document.getElementById('formula-pa-teorica'), {displayMode: true});
-			katex.render(f_rc_t, document.getElementById('formula-rc-teorica'), {displayMode: true});
-			katex.render(f_end_t, document.getElementById('formula-end-teorica'), {displayMode: true});
-			katex.render(f_ci_t, document.getElementById('formula-ci-teorica'), {displayMode: true});
-			katex.render(f_mn_t, document.getElementById('formula-mn-teorica'), {displayMode: true});
+            // --- Fórmulas Teóricas (Variables) ---
+            const f_pa_t = String.raw`PA = \frac{\text{Activo Circulante} - \text{Inventarios}}{\text{Pasivo Circulante}}`;
+            const f_rc_t = String.raw`RC = \frac{\text{Activo Circulante}}{\text{Pasivo Circulante}}`;
+            const f_end_t = String.raw`END = \frac{\text{Pasivo Total}}{\text{Activo Total}}`;
+            const f_ci_t = String.raw`CI = \frac{\text{EBIT}}{\text{Gastos de Interés}}`;
+            const f_mn_t = String.raw`MN = \frac{\text{Utilidad Neta}}{\text{Ventas}}`;
+            
+            // --- Renderizar Teóricas ---
+            katex.render(f_pa_t, document.getElementById('formula-pa-teorica'), {displayMode: true});
+            katex.render(f_rc_t, document.getElementById('formula-rc-teorica'), {displayMode: true});
+            katex.render(f_end_t, document.getElementById('formula-end-teorica'), {displayMode: true});
+            katex.render(f_ci_t, document.getElementById('formula-ci-teorica'), {displayMode: true});
+            katex.render(f_mn_t, document.getElementById('formula-mn-teorica'), {displayMode: true});
 
-			// --- Fórmulas Reales ---
-			const f_pa_r = String.raw`PA = \frac{\$ ${fmt(act_circ)} - \$ ${fmt(inv)}}{\$ ${fmt(pas_circ)}} = ${calc_pa.toFixed(2)}`;
-			const f_rc_r = String.raw`RC = \frac{\$ ${fmt(act_circ)}}{\$ ${fmt(pas_circ)}} = ${calc_rc.toFixed(2)}`;
-			const f_end_r = String.raw`END = \frac{\$ ${fmt(pas_tot)}}{\$ ${fmt(act_tot)}} = ${(calc_end * 100).toFixed(1)}\%`;
-			const f_ci_r = String.raw`CI = \frac{\$ ${fmt(ebit)}}{\$ ${fmt(gastos_int)}} = ${calc_ci.toFixed(1)}x`;
-			const f_mn_r = String.raw`MN = \frac{\$ ${fmt(util_neta)}}{\$ ${fmt(ventas)}} = ${(calc_mn * 100).toFixed(1)}\%`;
+            // --- Fórmulas Reales ---
+            const f_pa_r = String.raw`PA = \frac{\$ ${fmt(act_circ)} - \$ ${fmt(inv)}}{\$ ${fmt(pas_circ)}} = ${calc_pa.toFixed(2)}`;
+            const f_rc_r = String.raw`RC = \frac{\$ ${fmt(act_circ)}}{\$ ${fmt(pas_circ)}} = ${calc_rc.toFixed(2)}`;
+            const f_end_r = String.raw`END = \frac{\$ ${fmt(pas_tot)}}{\$ ${fmt(act_tot)}} = ${(calc_end * 100).toFixed(1)}\%`;
+            const f_ci_r = String.raw`CI = \frac{\$ ${fmt(ebit)}}{\$ ${fmt(gastos_int)}} = ${calc_ci.toFixed(1)}x`;
+            const f_mn_r = String.raw`MN = \frac{\$ ${fmt(util_neta)}}{\$ ${fmt(ventas)}} = ${(calc_mn * 100).toFixed(1)}\%`;
 
-			// --- Renderizar Reales ---
-			katex.render(f_pa_r, document.getElementById('formula-pa-real'), {displayMode: true});
-			katex.render(f_rc_r, document.getElementById('formula-rc-real'), {displayMode: true});
-			katex.render(f_end_r, document.getElementById('formula-end-real'), {displayMode: true});
-			katex.render(f_ci_r, document.getElementById('formula-ci-real'), {displayMode: true});
-			katex.render(f_mn_r, document.getElementById('formula-mn-real'), {displayMode: true});
-		
+            // --- Renderizar Reales ---
+            katex.render(f_pa_r, document.getElementById('formula-pa-real'), {displayMode: true});
+            katex.render(f_rc_r, document.getElementById('formula-rc-real'), {displayMode: true});
+            katex.render(f_end_r, document.getElementById('formula-end-real'), {displayMode: true});
+            katex.render(f_ci_r, document.getElementById('formula-ci-real'), {displayMode: true});
+            katex.render(f_mn_r, document.getElementById('formula-mn-real'), {displayMode: true});
 
-			// --- 4. ACTUALIZAR VEREDICTO FINAL ---
-			document.getElementById('veredicto-precio').innerText = "$" + parseFloat(empresa['Precio']).toFixed(2);
-			document.getElementById('veredicto-valor').innerText = "$" + valor_justo_bd.toFixed(2);
-			document.getElementById('veredicto-upside').innerText = (parseFloat(empresa['Upside Potencial']) * 100).toFixed(1) + "%";
-		}
+            // --- 4. ACTUALIZAR VEREDICTO FINAL ---
+            document.getElementById('veredicto-precio').innerText = "$" + parseFloat(empresa['Precio']).toFixed(2);
+            document.getElementById('veredicto-valor').innerText = "$" + valor_justo_bd.toFixed(2);
+            document.getElementById('veredicto-upside').innerText = (parseFloat(empresa['Upside Potencial']) * 100).toFixed(1) + "%";
+        }
 
-		async function agregarAlPortafolio() {
-			const token = localStorage.getItem('token_radar');
-			
-			// 1. Verificación de sesión
-			if (!token) { 
-				alert("🔒 Para recibir notificaciones en tu celular debes Iniciar Sesión o Registrarte primero."); 
-				abrirModal();
-				return; 
-			}
+        async function agregarAlPortafolio() {
+            const token = localStorage.getItem('token_radar');
+            
+            if (!token) { 
+                alert("🔒 Para recibir notificaciones en tu celular debes Iniciar Sesión o Registrarte primero."); 
+                abrirModal();
+                return; 
+            }
 
-			// 2. Obtener el Ticker seleccionado
-			// Corregido: El valor del selector YA ES el ticker (ej: "AAPL")
-			const tickerSeleccionado = document.getElementById('empresa-select').value;
+            const tickerSeleccionado = document.getElementById('empresa-select').value;
 
-			if (!tickerSeleccionado) {
-				alert("Selecciona una empresa primero.");
-				return;
-			}
+            if (!tickerSeleccionado) {
+                alert("Selecciona una empresa primero.");
+                return;
+            }
 
-			try {
-				const respuesta = await fetch("https://radar-valoracion.onrender.com/api/agregar-portafolio", {
-					method: "POST",
-					headers: { 
-						"Content-Type": "application/json", 
-						"Authorization": "Bearer " + token 
-					},
-					body: JSON.stringify({ ticker: tickerSeleccionado })
-				});
+            try {
+                const respuesta = await fetch("https://radar-valoracion.onrender.com/api/agregar-portafolio", {
+                    method: "POST",
+                    headers: { 
+                        "Content-Type": "application/json", 
+                        "Authorization": "Bearer " + token 
+                    },
+                    body: JSON.stringify({ ticker: tickerSeleccionado })
+                });
 
-				const datos = await respuesta.json();
+                const datos = await respuesta.json();
 
-				if (respuesta.ok) {
-					alert("✅ " + datos.mensaje);
-					
-					// 🌟 OPCIONAL: Si el usuario está en la pestaña de portafolio, refrescamos la tabla
-					if (document.getElementById('seccion-portafolio').style.display === 'block') {
-						cargarPortafolioUsuario();
-					}
-				} else {
-					// Manejo de Paywall o errores de sesión
-					if (datos.estado === "paywall") {
-						alert("⭐ " + datos.mensaje);
-					} else {
-						alert("❌ " + (datos.detail || "Error al agregar"));
-					}
-				}
+                if (respuesta.ok && datos.estado === "éxito") {
+                    alert("✅ " + datos.mensaje);
+                    if (document.getElementById('seccion-portafolio').style.display === 'block') {
+                        cargarPortafolioUsuario();
+                    }
+                } else if (datos.estado === "info") {
+                    alert("ℹ️ " + datos.mensaje);
+                } else if (datos.estado === "paywall") {
+                    alert("⭐ " + datos.mensaje);
+                } else {
+                    alert("❌ " + (datos.detail || datos.mensaje || "Error al agregar"));
+                }
 
-			} catch (error) {
-				console.error("Error:", error);
-				alert("Error de conexión al guardar.");
-			}
-		}
-		async function eliminarDelPortafolio(ticker) {
-			const token = localStorage.getItem('token_radar');
-			
-			if (!confirm(`¿Estás seguro de que deseas dejar de seguir a ${ticker}?`)) {
-				return;
-			}
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Error de conexión al guardar.");
+            }
+        }
 
-			try {
-				// Nota: Asegúrate de que en FastAPI tu ruta sea /api/eliminar-portafolio/{ticker}
-				const respuesta = await fetch(`https://radar-valoracion.onrender.com/api/eliminar-portafolio/${ticker}`, {
-					method: "DELETE",
-					headers: { "Authorization": "Bearer " + token }
-				});
+        async function eliminarDelPortafolio(ticker) {
+            const token = localStorage.getItem('token_radar');
+            
+            if (!confirm(`¿Estás seguro de que deseas dejar de seguir a ${ticker}?`)) {
+                return;
+            }
 
-				if (respuesta.ok) {
-					// Refrescamos la tabla inmediatamente para que el cambio sea visual
-					cargarPortafolioUsuario(); 
-				} else {
-					const error = await respuesta.json();
-					alert("Error: " + error.detail);
-				}
-			} catch (e) {
-				alert("No se pudo conectar con el servidor para eliminar.");
-			}
-		}
+            try {
+                const respuesta = await fetch(`https://radar-valoracion.onrender.com/api/eliminar-portafolio/${ticker}`, {
+                    method: "DELETE",
+                    headers: { "Authorization": "Bearer " + token }
+                });
 
-		function abrirModal() { document.getElementById('modal-login').style.display = 'flex'; }
-		function cerrarModal() { document.getElementById('modal-login').style.display = 'none'; }
+                if (respuesta.ok) {
+                    cargarPortafolioUsuario(); 
+                } else {
+                    const error = await respuesta.json();
+                    alert("Error: " + error.detail);
+                }
+            } catch (e) {
+                alert("No se pudo conectar con el servidor para eliminar.");
+            }
+        }
 
-		async function ejecutarAccion() {
-			const user = document.getElementById('login-user').value;
-			const pass = document.getElementById('login-pass').value;
-			const errorDiv = document.getElementById('login-error');
-			
-			const endpoint = modoActual === 'login' ? "/api/login" : "/api/registro";
+        // --- NUEVO: FUNCIÓN PARA CANJEAR CÓDIGO PROMOCIONAL ---
+        async function canjearCodigoPromo() {
+            const input = document.getElementById('input-codigo-promo');
+            const btn = document.getElementById('btn-canjear-promo');
+            const codigo = input.value.trim().toUpperCase();
+            const token = localStorage.getItem('token_radar');
 
-			try {
-				const respuesta = await fetch(`https://radar-valoracion.onrender.com${endpoint}`, {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ username: user, password: pass })
-				});
+            if (!codigo) {
+                mostrarMensajePromo("Por favor escribe un código promocional.", "#dc3545");
+                return;
+            }
 
-				const datos = await respuesta.json();
+            if (!token) {
+                mostrarMensajePromo("Debes iniciar sesión antes de canjear un código.", "#dc3545");
+                return;
+            }
 
-				if (respuesta.ok) {
-					if (modoActual === 'login') {
-						localStorage.setItem('token_radar', datos.token);
-						localStorage.setItem('usuario_nombre', user);
-						
-						cerrarModal();
-						verificarEstadoSesion();
-						
-						// 🌟 ESTA ES LA LÍNEA MÁGICA:
-						// Si el usuario estaba en la pestaña de portafolio, cargamos los datos ya mismo.
-						cargarPortafolioUsuario(); 
-						
-						alert("¡Hola de nuevo, " + user + "!");
-					} else {
-						alert("✅ Cuenta creada exitosamente.");
-						cambiarTab('login'); 
-					}
-				} else {
-					document.getElementById('login-error').innerText = "❌ " + (datos.detail || "Error");
-				}
-			} catch (e) {
-				console.error("Error en la conexión:", e);
-			}
-		}
+            btn.disabled = true;
+            btn.textContent = "Validando...";
+            document.getElementById('mensaje-promo').style.display = "none";
 
-		function verificarEstadoSesion() {
-			const token = localStorage.getItem('token_radar'), user = localStorage.getItem('usuario_nombre');
-			const btn = document.querySelector('.btn-login');
-			if (token) {
-				btn.innerText = `Cerrar Sesión (${user})`; btn.style.background = "#dc3545"; btn.onclick = cerrarSesion;
-			} else {
-				btn.innerText = "Iniciar Sesión / Registro"; btn.style.background = "#007bff"; btn.onclick = abrirModal;
-			}
-		}
+            try {
+                const respuesta = await fetch("https://radar-valoracion.onrender.com/api/canjear-codigo", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({ codigo: codigo })
+                });
 
-		function cerrarSesion() {
-			// 1. Borramos las credenciales del navegador
-			localStorage.removeItem('token_radar');
-			localStorage.removeItem('usuario_nombre');
+                const data = await respuesta.json();
 
-			// 2. Actualizamos el botón de la barra de navegación (de "Cerrar" a "Iniciar")
-			verificarEstadoSesion();
+                if (respuesta.ok && data.estado === "éxito") {
+                    mostrarMensajePromo("✅ " + data.mensaje, "#155724");
+                    actualizarInsigniaPro(true);
+                    input.value = "";
+                } else {
+                    const msgError = data.detail || data.mensaje || "No se pudo activar el código.";
+                    mostrarMensajePromo("❌ " + msgError, "#dc3545");
+                }
+            } catch (error) {
+                mostrarMensajePromo("❌ Error de conexión con el servidor.", "#dc3545");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Activar Acceso";
+            }
+        }
 
-			// 3. Limpiamos el contenido de la tabla para que no quede data residual
-			const tbodyPortafolio = document.getElementById('cuerpo-tabla-portafolio');
-			if (tbodyPortafolio) {
-				tbodyPortafolio.innerHTML = "";
-			}
+        function mostrarMensajePromo(texto, color) {
+            const feedback = document.getElementById('mensaje-promo');
+            feedback.textContent = texto;
+            feedback.style.color = color;
+            feedback.style.display = "block";
+        }
 
-			// 4. Forzamos la reevaluación de la pestaña de portafolio.
-			// Como ya no hay token, esta función ocultará la tabla y mostrará 
-			// el mensaje amarillo de "Debes iniciar sesión".
-			cargarPortafolioUsuario();
+        function actualizarInsigniaPro(esPro, fechaHasta = null) {
+            const badgeEstado = document.getElementById('estado-pro-label');
+            const subtitulo = document.getElementById('subtitulo-portafolio');
+            if (esPro) {
+                badgeEstado.textContent = fechaHasta ? `⭐ Radar PRO (Hasta ${fechaHasta})` : "⭐ Radar PRO Activo";
+                badgeEstado.classList.add("activo");
+                subtitulo.textContent = "Acciones en seguimiento (Seguimiento Ilimitado PRO activo).";
+            } else {
+                badgeEstado.textContent = "Plan Gratuito (Máx. 5 acciones)";
+                badgeEstado.classList.remove("activo");
+                subtitulo.textContent = "Acciones en seguimiento (Máximo 5 en versión gratuita).";
+            }
+        }
 
-			alert("Has cerrado sesión correctamente.");
-		}
+        function abrirModal() { document.getElementById('modal-login').style.display = 'flex'; }
+        function cerrarModal() { document.getElementById('modal-login').style.display = 'none'; }
 
-		function cambiarTab(modo) {
-			modoActual = modo;
-			const btn = document.getElementById('btn-modal-accion'), titulo = document.getElementById('modal-titulo');
-			if (modo === 'login') { titulo.innerText = "🎯 Acceso"; btn.innerText = "Ingresar"; }
-			else { titulo.innerText = "🚀 Registro"; btn.innerText = "Crear cuenta"; }
-		}
+        async function ejecutarAccion() {
+            const user = document.getElementById('login-user').value;
+            const pass = document.getElementById('login-pass').value;
+            
+            const endpoint = modoActual === 'login' ? "/api/login" : "/api/registro";
 
-		function cambiarPestana(nombre) {
-			const secMercado = document.getElementById('seccion-mercado'), secPortafolio = document.getElementById('seccion-portafolio');
-			const btnMercado = document.getElementById('btn-tab-mercado'), btnPortafolio = document.getElementById('btn-tab-portafolio');
-			if (nombre === 'mercado') {
-				secMercado.style.display = 'block'; secPortafolio.style.display = 'none';
-				btnMercado.classList.add('active'); btnPortafolio.classList.remove('active');
-			} else {
-				secMercado.style.display = 'none'; secPortafolio.style.display = 'block';
-				btnPortafolio.classList.add('active'); btnMercado.classList.remove('active');
-				cargarPortafolioUsuario();
-			}
-		}
+            try {
+                const respuesta = await fetch(`https://radar-valoracion.onrender.com${endpoint}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username: user, password: pass })
+                });
 
-		async function cargarPortafolioUsuario() {
-			const token = localStorage.getItem('token_radar');
-			const mensajeLogin = document.getElementById('mensaje-login-portafolio');
-			const tablaContainer = document.getElementById('tabla-portafolio-container');
-			const tbody = document.getElementById('cuerpo-tabla-portafolio');
+                const datos = await respuesta.json();
 
-			// 1. Si no hay token, mostramos el aviso y ocultamos la tabla
-			if (!token) {
-				mensajeLogin.style.display = 'block';
-				tablaContainer.style.display = 'none';
-				return;
-			}
+                if (respuesta.ok) {
+                    if (modoActual === 'login') {
+                        localStorage.setItem('token_radar', datos.token);
+                        localStorage.setItem('usuario_nombre', user);
+                        
+                        cerrarModal();
+                        verificarEstadoSesion();
+                        cargarPortafolioUsuario(); 
+                        
+                        alert("¡Hola de nuevo, " + user + "!");
+                    } else {
+                        alert("✅ Cuenta creada exitosamente.");
+                        cambiarTab('login'); 
+                    }
+                } else {
+                    document.getElementById('login-error').innerText = "❌ " + (datos.detail || "Error");
+                }
+            } catch (e) {
+                console.error("Error en la conexión:", e);
+            }
+        }
 
-			// 2. Si hay token, preparamos la vista
-			mensajeLogin.style.display = 'none';
-			tablaContainer.style.display = 'block';
-			tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Cargando tu selección...</td></tr>";
+        function verificarEstadoSesion() {
+            const token = localStorage.getItem('token_radar'), user = localStorage.getItem('usuario_nombre');
+            const btn = document.querySelector('.btn-login');
+            if (token) {
+                btn.innerText = `Cerrar Sesión (${user})`; btn.style.background = "#dc3545"; btn.onclick = cerrarSesion;
+            } else {
+                btn.innerText = "Iniciar Sesión / Registro"; btn.style.background = "#007bff"; btn.onclick = abrirModal;
+            }
+        }
 
-			try {
-				const respuesta = await fetch("https://radar-valoracion.onrender.com/api/mi-portafolio", {
-					headers: { "Authorization": "Bearer " + token }
-				});
+        function cerrarSesion() {
+            localStorage.removeItem('token_radar');
+            localStorage.removeItem('usuario_nombre');
+            verificarEstadoSesion();
 
-				const datos = await respuesta.json();
+            const tbodyPortafolio = document.getElementById('cuerpo-tabla-portafolio');
+            if (tbodyPortafolio) {
+                tbodyPortafolio.innerHTML = "";
+            }
+            actualizarInsigniaPro(false);
+            cargarPortafolioUsuario();
+            alert("Has cerrado sesión correctamente.");
+        }
 
-				if (datos.estado === "éxito") {
-					tbody.innerHTML = "";
-					
-					if (datos.acciones.length === 0) {
-						tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Aún no sigues ninguna acción.</td></tr>";
-						return;
-					}
+        function cambiarTab(modo) {
+            modoActual = modo;
+            const btn = document.getElementById('btn-modal-accion'), titulo = document.getElementById('modal-titulo');
+            if (modo === 'login') { titulo.innerText = "🎯 Acceso"; btn.innerText = "Ingresar"; }
+            else { titulo.innerText = "🚀 Registro"; btn.innerText = "Crear cuenta"; }
+        }
 
-					// 3. Generamos las filas con el botón de eliminar funcional
-					datos.acciones.forEach(accion => {
-						tbody.innerHTML += `
-							<tr>
-								<td><strong>${accion.Ticker}</strong></td>
-								<td>${accion.Empresa}</td>
-								<td>$${parseFloat(accion.Precio).toFixed(2)}</td>
-								<td>$${parseFloat(accion['Valor Justo']).toFixed(2)}</td>
-								<td class="upside">${(parseFloat(accion['Upside Potencial']) * 100).toFixed(1)}%</td>
-								<td>${accion['Salud Financiera'] || 'N/A'}</td>
-								<td style="text-align:center;">
-									<button onclick="eliminarDelPortafolio('${accion.Ticker}')" 
-											style="background:none; border:none; cursor:pointer; font-size:18px;" 
-											title="Dejar de seguir">
-										🗑️
-									</button>
-								</td>
-							</tr>
-						`;
-					});
-				} else {
-					// Si el servidor dice que el token no vale, cerramos sesión
-					cerrarSesion();
-				}
-			} catch (e) {
-				console.error("Error al cargar portafolio:", e);
-				tbody.innerHTML = "<tr><td colspan='7' style='text-align:center; color:red;'>Error de conexión con el servidor.</td></tr>";
-			}
-		}
+        function cambiarPestana(nombre) {
+            const secMercado = document.getElementById('seccion-mercado'), secPortafolio = document.getElementById('seccion-portafolio');
+            const btnMercado = document.getElementById('btn-tab-mercado'), btnPortafolio = document.getElementById('btn-tab-portafolio');
+            if (nombre === 'mercado') {
+                secMercado.style.display = 'block'; secPortafolio.style.display = 'none';
+                btnMercado.classList.add('active'); btnPortafolio.classList.remove('active');
+            } else {
+                secMercado.style.display = 'none'; secPortafolio.style.display = 'block';
+                btnPortafolio.classList.add('active'); btnMercado.classList.remove('active');
+                cargarPortafolioUsuario();
+            }
+        }
 
-		window.addEventListener('load', () => { cargarDatosPublicos(); verificarEstadoSesion(); });
+        async function cargarPortafolioUsuario() {
+            const token = localStorage.getItem('token_radar');
+            const mensajeLogin = document.getElementById('mensaje-login-portafolio');
+            const tablaContainer = document.getElementById('tabla-portafolio-container');
+            const promoContainer = document.getElementById('contenedor-promo');
+            const tbody = document.getElementById('cuerpo-tabla-portafolio');
+
+            if (!token) {
+                mensajeLogin.style.display = 'block';
+                tablaContainer.style.display = 'none';
+                promoContainer.style.display = 'none';
+                return;
+            }
+
+            mensajeLogin.style.display = 'none';
+            tablaContainer.style.display = 'block';
+            promoContainer.style.display = 'block';
+            tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Cargando tu selección...</td></tr>";
+
+            try {
+                const respuesta = await fetch("https://radar-valoracion.onrender.com/api/mi-portafolio", {
+                    headers: { "Authorization": "Bearer " + token }
+                });
+
+                const datos = await respuesta.json();
+
+                if (datos.estado === "éxito") {
+                    tbody.innerHTML = "";
+                    
+                    // Si el backend envía es_pro, actualizamos la insignia automáticamente
+                    if (typeof datos.es_pro !== 'undefined') {
+                        actualizarInsigniaPro(datos.es_pro, datos.pro_hasta);
+                    }
+
+                    if (datos.acciones.length === 0) {
+                        tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Aún no sigues ninguna acción.</td></tr>";
+                        return;
+                    }
+
+                    datos.acciones.forEach(accion => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td><strong>${accion.Ticker}</strong></td>
+                                <td>${accion.Empresa}</td>
+                                <td>$${parseFloat(accion.Precio).toFixed(2)}</td>
+                                <td>$${parseFloat(accion['Valor Justo']).toFixed(2)}</td>
+                                <td class="upside">${(parseFloat(accion['Upside Potencial']) * 100).toFixed(1)}%</td>
+                                <td>${accion['Salud Financiera'] || 'N/A'}</td>
+                                <td style="text-align:center;">
+                                    <button onclick="eliminarDelPortafolio('${accion.Ticker}')" 
+                                            style="background:none; border:none; cursor:pointer; font-size:18px;" 
+                                            title="Dejar de seguir">
+                                        🗑️
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                } else {
+                    cerrarSesion();
+                }
+            } catch (e) {
+                console.error("Error al cargar portafolio:", e);
+                tbody.innerHTML = "<tr><td colspan='7' style='text-align:center; color:red;'>Error de conexión con el servidor.</td></tr>";
+            }
+        }
+
+        window.addEventListener('load', () => { cargarDatosPublicos(); verificarEstadoSesion(); });
     </script>
 </body>
 </html>
