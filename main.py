@@ -198,37 +198,36 @@ def agregar_portafolio(request: PortafolioRequest, usuario_id: int = Depends(ver
 def canjear_codigo(request: PromoRequest, usuario_id: int = Depends(verificar_token)):
     try:
         with motor.connect() as conn:
-            # 1. Buscar si el código existe, está activo y no ha vencido
+            # 1. Buscar si el código existe, está activo y NO ha expirado (validado por Postgres)
             query_code = text("""
-                SELECT id, dias_acceso, fecha_expiracion_codigo 
+                SELECT id, dias_acceso 
                 FROM codigos_promo 
-                WHERE codigo = :c AND activo = TRUE
+                WHERE UPPER(TRIM(codigo)) = :c 
+                  AND activo = TRUE 
+                  AND fecha_expiracion_codigo > NOW()
             """)
             promo = conn.execute(query_code, {"c": request.codigo.strip().upper()}).fetchone()
 
             if not promo:
-                raise HTTPException(status_code=400, detail="El código ingresado no es válido o ya no está activo.")
+                raise HTTPException(status_code=400, detail="El código no existe, ya expiró o no está activo.")
             
-            promo_id, dias_acceso, fecha_exp = promo
-            if fecha_exp < datetime.utcnow():
-                raise HTTPException(status_code=400, detail="Este código promocional ya expiró.")
+            promo_id, dias_acceso = promo
 
-            # 2. Verificar que este usuario no haya usado ya este mismo código
+            # 2. Verificar que el usuario no lo haya usado antes
             query_uso = text("SELECT id FROM uso_codigos WHERE usuario_id = :uid AND codigo_id = :cid")
             ya_usado = conn.execute(query_uso, {"uid": usuario_id, "cid": promo_id}).fetchone()
             
             if ya_usado:
                 raise HTTPException(status_code=400, detail="Ya has utilizado este código anteriormente.")
 
-            # 3. Calcular nueva fecha límite y actualizar al usuario
-            nueva_fecha_pro = datetime.utcnow() + timedelta(days=dias_acceso)
-            
+            # 3. Actualizar fecha límite PRO del usuario
+            nueva_fecha_pro = datetime.utcnow() + timedelta(days=int(dias_acceso))
             conn.execute(
                 text("UPDATE usuarios SET pro_hasta = :fecha WHERE id = :uid"),
                 {"fecha": nueva_fecha_pro, "uid": usuario_id}
             )
             
-            # 4. Registrar el uso en la tabla de auditoría
+            # 4. Registrar en uso_codigos
             conn.execute(
                 text("INSERT INTO uso_codigos (usuario_id, codigo_id) VALUES (:uid, :cid)"),
                 {"uid": usuario_id, "cid": promo_id}
