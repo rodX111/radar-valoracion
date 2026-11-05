@@ -592,7 +592,7 @@
         }
 
         // --- NUEVO: FUNCIÓN PARA CANJEAR CÓDIGO PROMOCIONAL ---
-        async function canjearCodigoPromo() {
+       async function canjearCodigoPromo() {
             const input = document.getElementById('input-codigo-promo');
             const btn = document.getElementById('btn-canjear-promo');
             const codigo = input.value.trim().toUpperCase();
@@ -624,13 +624,18 @@
 
                 const data = await respuesta.json();
 
+                // 🔍 CORRECCIÓN: Validamos el estado y extraemos el texto correctamente
                 if (respuesta.ok && data.estado === "éxito") {
                     mostrarMensajePromo("✅ " + data.mensaje, "#155724");
                     actualizarInsigniaPro(true);
                     input.value = "";
                 } else {
-                    const msgError = data.detail || data.mensaje || "No se pudo activar el código.";
-                    mostrarMensajePromo("❌ " + msgError, "#dc3545");
+                    // Si viene un error de FastAPI (detail) o un mensaje del backend, lo leemos como texto plano
+                    let textoError = data.detail || data.mensaje || "No se pudo activar el código.";
+                    if (typeof textoError === 'object') {
+                        textoError = JSON.stringify(textoError);
+                    }
+                    mostrarMensajePromo("❌ " + textoError, "#dc3545");
                 }
             } catch (error) {
                 mostrarMensajePromo("❌ Error de conexión con el servidor.", "#dc3545");
