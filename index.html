@@ -613,6 +613,7 @@
             document.getElementById('mensaje-promo').style.display = "none";
 
             try {
+                // Aseguramos que el cuerpo de la petición envíe exactamente {"codigo": "VALOR"}
                 const respuesta = await fetch("https://radar-valoracion.onrender.com/api/canjear-codigo", {
                     method: "POST",
                     headers: {
@@ -624,13 +625,11 @@
 
                 const data = await respuesta.json();
 
-                // 🔍 CORRECCIÓN: Validamos el estado y extraemos el texto correctamente
                 if (respuesta.ok && data.estado === "éxito") {
                     mostrarMensajePromo("✅ " + data.mensaje, "#155724");
                     actualizarInsigniaPro(true);
                     input.value = "";
                 } else {
-                    // Si viene un error de FastAPI (detail) o un mensaje del backend, lo leemos como texto plano
                     let textoError = data.detail || data.mensaje || "No se pudo activar el código.";
                     if (typeof textoError === 'object') {
                         textoError = JSON.stringify(textoError);
