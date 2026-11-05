@@ -143,25 +143,46 @@ def obtener_portafolio(usuario_id: int = Depends(verificar_token)):
 def agregar_portafolio(request: PortafolioRequest, usuario_id: int = Depends(verificar_token)):
     try:
         with motor.connect() as conn:
-            # 1. Contamos cuántas acciones ya tiene este usuario
-            query_conteo = text("SELECT COUNT(*) FROM portafolios WHERE usuario_id = :uid")
+            # 0. Limpieza automática: Borramos acciones huérfanas que ya no estén en acciones_maestro
+            query_limpieza = text("""
+                DELETE FROM portafolios 
+                WHERE usuario_id = :uid 
+                AND ticker NOT IN (SELECT "Ticker" FROM acciones_maestro)
+            """)
+            conn.execute(query_limpieza, {"uid": usuario_id})
+            conn.commit()
+
+            # 1. Verificamos si el usuario tiene acceso PRO vigente (por curso o suscripción)
+            query_pro = text("SELECT pro_hasta FROM usuarios WHERE id = :uid")
+            pro_hasta = conn.execute(query_pro, {"uid": usuario_id}).scalar()
+            
+            es_pro = False
+            if pro_hasta and pro_hasta > datetime.utcnow():
+                es_pro = True
+
+            # 2. Contamos cuántas acciones VÁLIDAS tiene este usuario
+            query_conteo = text("""
+                SELECT COUNT(*) FROM portafolios p
+                JOIN acciones_maestro a ON p.ticker = a."Ticker"
+                WHERE p.usuario_id = :uid
+            """)
             cantidad = conn.execute(query_conteo, {"uid": usuario_id}).scalar()
 
-            # 2. LA REGLA DE ORO (Freemium)
-            if cantidad >= 5:
+            # 3. LA REGLA DE ORO (Solo bloquea si NO es PRO y ya tiene 5 o más)
+            if not es_pro and cantidad >= 5:
                 return {
                     "estado": "paywall", 
-                    "mensaje": "Has alcanzado el límite de 5 seguimientos gratuitos. ¡Adquiere Radar PRO para alertas ilimitadas!"
+                    "mensaje": "Has alcanzado el límite de 5 seguimientos gratuitos. ¡Ingresa tu código de alumno o adquiere Radar PRO!"
                 }
 
-            # 3. Verificamos que no la haya agregado antes
+            # 4. Verificamos que no la haya agregado antes
             query_existe = text("SELECT id FROM portafolios WHERE usuario_id = :uid AND ticker = :t")
             existe = conn.execute(query_existe, {"uid": usuario_id, "t": request.ticker}).fetchone()
             
             if existe:
                 return {"estado": "info", "mensaje": f"Ya estás siguiendo a {request.ticker}."}
 
-            # 4. Si tiene menos de 5 y no existe, la guardamos
+            # 5. Guardamos la acción
             query_insert = text("INSERT INTO portafolios (usuario_id, ticker) VALUES (:uid, :t)")
             conn.execute(query_insert, {"uid": usuario_id, "t": request.ticker})
             conn.commit()
@@ -170,8 +191,58 @@ def agregar_portafolio(request: PortafolioRequest, usuario_id: int = Depends(ver
             
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-        
- # ==========================================
+# ==========================================
+# RUTA: CANJEAR CÓDIGO PROMOCIONAL (Alumnos)
+# ==========================================
+@app.post("/api/canjear-codigo")
+def canjear_codigo(request: PromoRequest, usuario_id: int = Depends(verificar_token)):
+    try:
+        with motor.connect() as conn:
+            # 1. Buscar si el código existe, está activo y no ha vencido
+            query_code = text("""
+                SELECT id, dias_acceso, fecha_expiracion_codigo 
+                FROM codigos_promo 
+                WHERE codigo = :c AND activo = TRUE
+            """)
+            promo = conn.execute(query_code, {"c": request.codigo.strip().upper()}).fetchone()
+
+            if not promo:
+                raise HTTPException(status_code=400, detail="El código ingresado no es válido o ya no está activo.")
+            
+            promo_id, dias_acceso, fecha_exp = promo
+            if fecha_exp < datetime.utcnow():
+                raise HTTPException(status_code=400, detail="Este código promocional ya expiró.")
+
+            # 2. Verificar que este usuario no haya usado ya este mismo código
+            query_uso = text("SELECT id FROM uso_codigos WHERE usuario_id = :uid AND codigo_id = :cid")
+            ya_usado = conn.execute(query_uso, {"uid": usuario_id, "cid": promo_id}).fetchone()
+            
+            if ya_usado:
+                raise HTTPException(status_code=400, detail="Ya has utilizado este código anteriormente.")
+
+            # 3. Calcular nueva fecha límite y actualizar al usuario
+            nueva_fecha_pro = datetime.utcnow() + timedelta(days=dias_acceso)
+            
+            conn.execute(
+                text("UPDATE usuarios SET pro_hasta = :fecha WHERE id = :uid"),
+                {"fecha": nueva_fecha_pro, "uid": usuario_id}
+            )
+            
+            # 4. Registrar el uso en la tabla de auditoría
+            conn.execute(
+                text("INSERT INTO uso_codigos (usuario_id, codigo_id) VALUES (:uid, :cid)"),
+                {"uid": usuario_id, "cid": promo_id}
+            )
+            conn.commit()
+
+            return {
+                "estado": "éxito", 
+                "mensaje": f"¡Código activado! Tienes acceso ilimitado hasta el {nueva_fecha_pro.strftime('%d/%m/%Y')}."
+            }
+    except Exception as e:
+        if isinstance(e, HTTPException): raise e
+        raise HTTPException(status_code=500, detail=str(e))
+# ==========================================
 # RUTA: REGISTRO DE NUEVOS USUARIOS
 # ==========================================
 @app.post("/api/registro")
