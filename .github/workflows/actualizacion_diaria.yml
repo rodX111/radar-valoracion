@@ -3,44 +3,43 @@ name: Actualizar Datos de Bolsa
 # 1. ¿Cuándo se ejecuta?
 on:
   schedule:
-    # Cron: Se ejecuta a las 10:00 UTC (aprox 4:00 AM Guatemala/México) de Lunes a Viernes
+    # Cron: Se ejecuta a las 10:00 UTC (aprox. 4:00 AM Guatemala) de Lunes a Viernes
     - cron: '0 10 * * 1-5'
-  workflow_dispatch: # Esto permite que tengas un botón para ejecutarlo manual si quieres
+  workflow_dispatch: # Permite ejecutarlo manualmente desde la pestaña Actions
 
-# 2. ¿Qué permisos tiene? (Necesita permiso de escritura para guardar el CSV)
+# 2. Permisos para hacer commit y push de los archivos generados
 permissions:
   contents: write
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
-# 3. Los pasos del trabajo
+# 3. Pasos del trabajo
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      # A. Descargar tu código
+      # A. Descargar código del repositorio
       - name: Bajar código del repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      # B. Instalar Python
+      # B. Instalar Python (3.12 es compatible con Ubuntu 26.04 y librerías actuales)
       - name: Instalar Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.12'
+          cache: 'pip'
 
-      # C. Instalar librerías (yfinance, pandas, etc.)
+      # C. Instalar librerías
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      # D. ¡CORRER TU SCRIPT DE VALORACIÓN!
+      # D. Ejecutar script de valoración
       - name: Ejecutar análisis de valoración
         run: python update_data.py
 
-      # E. Guardar la Base de Datos y cambios en el repositorio
+      # E. Guardar y subir cambios en el repositorio
       - name: Guardar y subir cambios (Commit & Push)
         run: |
           git config --global user.name 'Robot Inversor'
           git config --global user.email 'robot@tu-repo.com'
           git add .
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática de base de datos SQL" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática de datos" && git push)
