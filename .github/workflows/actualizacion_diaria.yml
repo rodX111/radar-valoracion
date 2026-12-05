@@ -34,6 +34,9 @@ jobs:
 
       # D. Ejecutar script de valoración
       - name: Ejecutar análisis de valoración
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
         run: python update_data.py
 
       # E. Guardar y subir cambios en el repositorio
